@@ -18,8 +18,8 @@ if not exist ".venv\Scripts\python.exe" (
     %PYTHON_CMD% -m venv .venv || goto :failed
 )
 
-echo Installing the pinned dependency...
-".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements.txt || goto :failed
+echo Checking Python dependencies...
+".venv\Scripts\python.exe" -m pip install --quiet --disable-pip-version-check -r requirements.txt || goto :failed
 
 if /I "%~1"=="--test" goto :test
 

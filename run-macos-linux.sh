@@ -20,8 +20,8 @@ if [ ! -x .venv/bin/python ]; then
     }
 fi
 
-echo "Installing the pinned dependency..."
-.venv/bin/python -m pip install --disable-pip-version-check -r requirements.txt
+echo "Checking Python dependencies..."
+.venv/bin/python -m pip install --quiet --disable-pip-version-check -r requirements.txt
 
 if [ "${1:-}" = "--test" ]; then
     exec .venv/bin/python -m unittest discover -s tests
